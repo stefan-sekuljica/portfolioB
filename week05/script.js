@@ -39,6 +39,15 @@ async function fetchProducts() {
   //      includes response.status in the message
   //   3. Call .json() on the response to parse the body, using await again and store //      it in a local variable data
   //   4. Return the resulting array products from the local variable data 
+
+  const response = await fetch('https://dummyjson.com/products');
+
+  if (!response.ok) {
+    throw new Error('Request failed with status ' + response.status);
+  }
+
+  const data = await response.json();
+  return data.products;
 }
 
 
@@ -75,6 +84,3 @@ async function loadProducts() {
 // ── Initialisation ───────────────────────────────────────────────────────────
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
-
-
-
