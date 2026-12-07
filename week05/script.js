@@ -98,6 +98,8 @@ async function loadProducts() {
   // TODO Task 5: call showLoading() before the try block.
   //              Add a finally block that calls hideLoading().
 
+  showLoading();
+
   try {
     hideError();
     const products = await fetchProducts();
@@ -105,6 +107,8 @@ async function loadProducts() {
   } catch (error) {
     console.error(error);
     showError('Unable to load products. Please check your connection and try again.');
+  } finally {
+    hideLoading();
   }
 }
 
