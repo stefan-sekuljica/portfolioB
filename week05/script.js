@@ -117,3 +117,59 @@ async function loadProducts() {
 
 // TODO Task 3: call loadProducts() here so it runs when the page loads.
 loadProducts();
+
+
+// ── Task 6 – Dog Picture API (Extension) ─────────────────────────────────────
+
+async function fetchDog() {
+  const response = await fetch('https://dog.ceo/api/breeds/image/random');
+
+  if (!response.ok) {
+    throw new Error('Request failed with status ' + response.status);
+  }
+
+  const data = await response.json();
+  return data;
+}
+
+function displayDog(data) {
+  const output = document.getElementById('dog-output');
+  output.innerHTML = '';
+
+  const imageUrl = data.message;
+  const parts = imageUrl.split('/');
+  const breed = parts[parts.indexOf('breeds') + 1].replace('-', ' ');
+
+  const caption = document.createElement('p');
+  caption.className = 'breed-caption';
+  caption.textContent = breed;
+
+  const img = document.createElement('img');
+  img.src = imageUrl;
+  img.alt = 'A random ' + breed + ' dog';
+
+  output.appendChild(caption);
+  output.appendChild(img);
+}
+
+async function loadDog() {
+  const loading = document.getElementById('dog-loading');
+  const errorEl = document.getElementById('dog-error');
+
+  loading.style.display = 'block';
+  errorEl.style.display = 'none';
+  errorEl.textContent = '';
+
+  try {
+    const data = await fetchDog();
+    displayDog(data);
+  } catch (error) {
+    console.error(error);
+    errorEl.textContent = 'Unable to fetch a dog right now. Please try again.';
+    errorEl.style.display = 'block';
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+
+document.getElementById('dog-btn').addEventListener('click', loadDog);
