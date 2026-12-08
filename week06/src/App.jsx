@@ -1,7 +1,7 @@
 import Header from './components/Header.jsx'
 import ProductList from './components/ProductList.jsx'
+import ProductStats from './components/ProductStats.jsx'
 import './App.css'; // Import the stylesheet
-// TODO Task 4: import ProductStats here
 
 // Sample data taken from product API https://dummyjson.com/products— used in Tasks 1–5
 const PRODUCTS = [
@@ -20,11 +20,11 @@ function App() {
     <div className="app">
       <Header title="Product Directory" />
 
+      <ProductStats products={PRODUCTS} />
+
       <ProductList products={PRODUCTS} />
 
       {/*
-        Task 4: render <ProductStats products={PRODUCTS} /> above the list.
-
         Task 5: add an <h2>Beauty Products</h2> heading and
                     <ProductList products={beautyProducts} /> below the main list.
       */}
